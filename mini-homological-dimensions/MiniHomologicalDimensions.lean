@@ -1,0 +1,34 @@
+/-
+# MiniHomologicalDimensions
+
+Homological dimensions and invariants: Krull dimension, projective/injective/flat/weak
+dimensions, depth, Hilbert functions, Koszul complexes, Bass numbers,
+Hilbert-Burch theorem, Cohen-Macaulay and Gorenstein invariants.
+
+This is a sub-package of the mini-commutative-homological-algebra domain.
+It imports all submodules.
+-/
+
+import MiniHomologicalDimensions.Core.Basic
+import MiniHomologicalDimensions.Core.Objects
+import MiniHomologicalDimensions.Core.Laws
+import MiniHomologicalDimensions.Morphisms.Hom
+import MiniHomologicalDimensions.Morphisms.Iso
+import MiniHomologicalDimensions.Morphisms.Equivalence
+import MiniHomologicalDimensions.Constructions.Subobjects
+import MiniHomologicalDimensions.Constructions.Quotients
+import MiniHomologicalDimensions.Constructions.Products
+import MiniHomologicalDimensions.Constructions.Universal
+import MiniHomologicalDimensions.Properties.Invariants
+import MiniHomologicalDimensions.Properties.Preservation
+import MiniHomologicalDimensions.Properties.ClassificationData
+import MiniHomologicalDimensions.Theorems.Basic
+import MiniHomologicalDimensions.Theorems.UniversalProperties
+import MiniHomologicalDimensions.Theorems.Classification
+import MiniHomologicalDimensions.Theorems.Main
+import MiniHomologicalDimensions.Examples.Standard
+import MiniHomologicalDimensions.Examples.Counterexamples
+import MiniHomologicalDimensions.Bridges.ToAlgebra
+import MiniHomologicalDimensions.Bridges.ToTopology
+import MiniHomologicalDimensions.Bridges.ToGeometry
+import MiniHomologicalDimensions.Bridges.ToComputation
