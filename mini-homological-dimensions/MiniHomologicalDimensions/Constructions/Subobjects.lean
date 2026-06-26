@@ -7,11 +7,11 @@ Subcomplexes of resolutions.
 -/
 
 import MiniHomologicalDimensions.Morphisms.Hom
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Submodule with Dimension -/
 

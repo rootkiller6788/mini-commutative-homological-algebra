@@ -6,11 +6,11 @@ Chain maps, quasi-isomorphisms, and comparison theorems.
 -/
 
 import MiniHomologicalDimensions.Core.Laws
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Resolution Morphism -/
 

@@ -9,6 +9,7 @@ This is a sub-package of the mini-commutative-homological-algebra domain.
 It imports all submodules.
 -/
 
+import MiniHomologicalDimensions.MiniMathKernel
 import MiniHomologicalDimensions.Core.Basic
 import MiniHomologicalDimensions.Core.Objects
 import MiniHomologicalDimensions.Core.Laws

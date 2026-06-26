@@ -7,11 +7,11 @@ Koszul complex exactness, Bass number formulas.
 -/
 
 import MiniHomologicalDimensions.Core.Objects
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Krull Dimension Axioms -/
 

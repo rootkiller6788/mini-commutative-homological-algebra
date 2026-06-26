@@ -7,11 +7,11 @@ of homological dimensions and Bass numbers.
 -/
 
 import MiniHomologicalDimensions.Morphisms.Hom
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Homotopy Equivalence of Resolutions -/
 

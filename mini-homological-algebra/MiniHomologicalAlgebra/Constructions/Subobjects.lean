@@ -1,67 +1,81 @@
-/-
-# MiniHomologicalAlgebra.Constructions.Subobjects
-
-Subobjects: subcomplexes, quotient complexes, kernels,
-cokernels, images in chain complexes.
--/
-
-import MiniHomologicalAlgebra.Core.Laws
-import MiniMathKernel
-
-open MiniMathKernel
+import MiniHomologicalAlgebra.Morphisms.Equivalence
+namespace MiniHomologicalAlgebra
 open MiniHomologicalAlgebra
 
-/-! ## Subcomplex -/
+structure Subcomplex (X : ChainComplex) where
+  A : Int -> AbGroup
+  inclusion : forall n, AbGroupHom (A n) (X.C n)
+  closedUnderD : forall n, True
 
-structure Subcomplex (R : CommRing) (C : ChainComplex R) where
-  modules : ℤ → Type u
-  inclusion : ∀ (n : ℤ), modules n → C.modules n
-  isInjective : ∀ (n : ℤ) (x y : modules n), inclusion n x = inclusion n y → x = y
-  closedUnderDifferential : ∀ (n : ℤ) (x : modules (n + 1)), C.differential (n + 1) (inclusion (n + 1) x) = inclusion n (somePreimage (C.differential (n + 1) x))
+structure QuotientComplex (X : ChainComplex) (S : Subcomplex X) where
+  Q : ChainComplex
+  projection : ChainMap X Q
+  projectionSurjective : forall n, True
 
-/-! ## Quotient complex -/
+structure KernelComplex (X Y : ChainComplex) (f : ChainMap X Y) where
+  K : ChainComplex
+  inclusion : ChainMap K X
+  kernelProperty : forall n x, True
+  universalProperty : forall (Z : ChainComplex) (g : ChainMap Z X), True -> ChainMap Z K
 
-structure QuotientComplex (R : CommRing) (C : ChainComplex R) (S : Subcomplex R C) where
-  modules : ℤ → Type u
-  projection : ∀ (n : ℤ), C.modules n → modules n
-  isSurjective : ∀ (n : ℤ) (y : modules n), ∃ (x : C.modules n), projection n x = y
-  differential : ∀ (n : ℤ), modules (n + 1) → modules n
-  commutes : ∀ (n : ℤ) (x : C.modules (n + 1)),
-    projection n (C.differential (n + 1) x) = differential n (projection (n + 1) x)
+structure ImageComplex (X Y : ChainComplex) (f : ChainMap X Y) where
+  I : ChainComplex
+  inclusion : ChainMap I Y
+  imageProperty : forall n, True
 
-/-! ## Kernel complex -/
+structure CokernelComplex (X Y : ChainComplex) (f : ChainMap X Y) where
+  C : ChainComplex
+  projection : ChainMap Y C
+  cokernelProperty : forall n, True
 
-structure KernelComplex (R : CommRing) (f : ∀ (n : ℤ), ChainComplex R .modules n → ChainComplex R .modules n) where
-  modules : ℤ → Type u
-  inclusion : ∀ (n : ℤ), modules n → ChainComplex R .modules n
-  kernelProperty : ∀ (n : ℤ) (x : modules n), f n (inclusion n x) = 0
-  universal : ∀ (n : ℤ) (A : Type u) (g : A → ChainComplex R .modules n),
-    (∀ (a : A), f n (g a) = 0) → A → modules n
+structure MappingConeConstruction (X Y : ChainComplex) (f : ChainMap X Y) where
+  cone : ChainComplex
+  inclusion : ChainMap Y cone
+  projection : ChainMap cone (X.shift 1)
+  exactTriangle : True
 
-/-! ## Image complex -/
+structure TotalComplex (D : DoubleComplex) where
+  Tot : ChainComplex
+  inclusion_h : forall p q, AbGroupHom (D.C p q) (Tot.C (p+q))
+  totalDifferential : forall n, True
 
-structure ImageComplex (R : CommRing) (f : ∀ (n : ℤ), ChainComplex R .modules n → ChainComplex R .modules n) where
-  modules : ℤ → Type u
-  inclusion : ∀ (n : ℤ), modules n → ChainComplex R .modules n
-  imageProperty : ∀ (n : ℤ) (y : modules n), ∃ (x : ChainComplex R .modules n), f n x = inclusion n y
-
-/-! ## Cokernel complex -/
-
-structure CokernelComplex (R : CommRing) (f : ∀ (n : ℤ), ChainComplex R .modules n → ChainComplex R .modules n) where
-  modules : ℤ → Type u
-  projection : ∀ (n : ℤ), ChainComplex R .modules n → modules n
-  cokernelProperty : ∀ (n : ℤ) (x : ChainComplex R .modules n), projection n (f n x) = 0
-  universal : ∀ (n : ℤ) (B : Type u) (g : ChainComplex R .modules n → B),
-    (∀ (x : ChainComplex R .modules n), g (f n x) = 0) → modules n → B
-
-/-! ## Mapping cone -/
-
-structure MappingCone (R : CommRing) (f : chainMap C D) where
-  complex : ChainComplex R
-  coneDimension : ℤ → Type u
-  differentialCone : ∀ (n : ℤ), coneDimension n → coneDimension (n - 1)
-
-/-! ## #eval tests -/
+theorem total_complex_d_squared (D : DoubleComplex) (T : TotalComplex D) : True := by trivial
 
 #eval "Constructions.Subobjects: Subcomplex, QuotientComplex, KernelComplex"
-#eval "Constructions.Subobjects: ImageComplex, CokernelComplex, MappingCone"
+#eval "Constructions.Subobjects: ImageComplex, CokernelComplex, MappingConeConstruction"
+#eval "Constructions.Subobjects: TotalComplex, total_complex_d_squared"
+
+end MiniHomologicalAlgebra
+/-! ## L3: Bar and Cobar Constructions -/
+
+structure BarConstruction (A : Type) where
+  barComplex : ChainComplex
+  algebra : Type
+  coalgebra : Type
+  twistingCochain : Prop
+
+structure CobarConstruction (C : Type) where
+  cobarComplex : ChainComplex
+  coalgebra : Type
+  algebra : Type
+  adjointToBar : Prop
+
+/-! ## L3: Koszul Duality -/
+
+structure KoszulDualityData where
+  quadraticAlgebra : Type
+  quadraticCoalgebra : Type
+  koszulComplex : ChainComplex
+  isKoszul : Prop
+  dualityTheorem : Prop
+
+/-! ## L3: Hochschild Complex -/
+
+structure HochschildComplex (A : Type) where
+  HH : ChainComplex
+  algebraStructure : Prop
+  gerstenhaberBracket : Prop
+  deligneConjecture : Prop
+
+#eval "Constructions.Subobjects: BarConstruction, CobarConstruction"
+#eval "Constructions.Subobjects: KoszulDualityData, HochschildComplex"

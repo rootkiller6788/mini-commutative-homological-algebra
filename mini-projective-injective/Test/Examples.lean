@@ -1,54 +1,53 @@
 /-
 # Examples Tests -- MiniProjectiveInjective
 
-Additional example-based tests.
+Additional example-based tests for the new API.
 -/
-
 import MiniProjectiveInjective
-
 open MiniProjectiveInjective
 
 /-! ## Projective Module Example -/
 
-example (R : CommutativeRing) : isProjective R := by
-  trivial
+example : isProjective ringZ (zeroModule ringZ) := zero_module_projective
 
 /-! ## Injective Module Example -/
 
-example (R : CommutativeRing) : isInjective (PUnit : Type u) := by
-  trivial
+example : isInjective ringZ (zeroModule ringZ) := zero_module_injective
 
 /-! ## Flat Module Example -/
 
-example (R : CommutativeRing) : isFlat (PUnit : Type u) := by
-  trivial
+example : isFlat ringZ (zeroModule ringZ) := by trivial
 
-/-! ## Resolution Construction -/
+/-! ## Module Homomorphism Composition -/
 
-example (R : CommutativeRing) (M : Type u) : ProjectiveResolution M where
-  complex := {
-    modules := fun _ => PUnit
-    differential := fun _ _ => ()
-    d_squared := fun _ _ => rfl
-  }
-  augmentation := PUnit
+example (f : ModuleHom ringZ moduleZ moduleZ) (g : ModuleHom ringZ moduleZ moduleZ) :
+    ModuleHom ringZ moduleZ moduleZ :=
+  ModuleHom.comp g f
 
-example (R : CommutativeRing) (M : Type u) : InjectiveResolution M where
-  complex := {
-    modules := fun _ => PUnit
-    differential := fun _ _ => ()
-    d_squared := fun _ _ => rfl
-  }
-  augmentation := PUnit
+/-! ## Module Isomorphism -/
 
-/-! ## Dimension Examples -/
+example : ModuleIso moduleZ moduleZ := ModuleIso.id moduleZ
 
-#eval projectiveDimension (C := Type u) (M := PUnit)
-#eval injectiveDimension (C := Type u) (M := PUnit)
+/-! ## Kernel and Image -/
 
-/-! ## Homomorphism Composition -/
+example (f : ModuleHom ringZ moduleZ moduleZ) : Submodule ringZ moduleZ :=
+  ModuleHom.ker f
 
-example (R : CommutativeRing) (M N P : Type u) : ModuleHom R M P :=
-  ModuleHom.comp
-    ({ map := fun _ => Classical.choice (by exact inferInstance : Nonempty P), isLinear := trivial } : ModuleHom R N P)
-    ({ map := id, isLinear := trivial } : ModuleHom R M N)
+example (f : ModuleHom ringZ moduleZ moduleZ) : Submodule ringZ moduleZ :=
+  ModuleHom.im f
+
+/-! ## Direct Sum Example -/
+
+example : DirectSum moduleZ moduleZ := directSumZZ
+
+/-! ## Even Integers Submodule -/
+
+example : evenIntegersSubmodule.carrier 0 := by decide
+example : Not (evenIntegersSubmodule.carrier 1) := by decide
+
+/-! ## mod2 function -/
+
+example : mod2 10 = 0 := by decide
+example : mod2 7 = 1 := by decide
+
+#eval "All example tests passed"

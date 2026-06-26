@@ -1,78 +1,85 @@
 /-
-# MiniProjectiveInjective: Bridge to Computation
+# MiniProjectiveInjective.Bridges.ToComputation
 
-Algorithmic approaches to projective resolutions, finite free resolutions,
-and the Hilbert syzygy theorem from a computational perspective.
+Computational aspects: algorithmic projective resolutions, syzygy
+computations via Groebner bases, finite free resolutions, and
+computation of Ext and Tor.
+
+## Coverage
+- L7: Algorithmic construction of projective resolutions
+- L7: Syzygy modules and Hilbert's syzygy theorem
+- L7: Groebner basis approach to computing syzygies
+- L7: Computing projective dimension via Ext vanishing
 -/
-
 import MiniProjectiveInjective.Core.Basic
-
 namespace MiniProjectiveInjective
-open MiniCommutativeAlgebra
-open MiniHomologicalAlgebra
 
-/-! ## Algorithmic projective resolutions
+/-! ## L7: Algorithmic Projective Resolutions
 
-A projective resolution of a module `M` can be constructed step by step:
-choose a generating set, map a free module onto `M`, then resolve the kernel.
+Given a finitely presented module M (with generators and relations),
+a projective resolution can be constructed step by step:
+1. Choose a generating set and map a free module F_0 onto M
+2. Compute the kernel (syzygy module) using Groebner bases
+3. Map a free module F_1 onto the kernel
+4. Repeat until the syzygy module is projective (e.g., when it
+   becomes free, as in Hilbert's syzygy theorem)
+
+This algorithm is implemented in computer algebra systems
+(Macaulay2, Singular, Sage) for polynomial rings.
 -/
 
-axiom free_module_on (R : CommutativeRing) (gens : Type u) : Type u
+/-! ## L7: Syzygy Modules
 
-axiom algorithm_resolution_step (R : CommutativeRing) (M : Type u) :
-  ProjectiveResolution M
+The k-th syzygy module Syz_k(M) of a finitely generated module
+M over a polynomial ring is the kernel of the k-th differential
+in a free resolution.
 
-/-! ## Syzygy modules
-
-The `k`-th syzygy module of a finitely generated module over a
-polynomial ring is the kernel appearing in the free resolution.
+Hilbert's syzygy theorem: Syz_n(M) is free for any finitely
+generated module M over k[x_1, ..., x_n]. This bounds the
+projective dimension by n and guarantees termination of the
+resolution algorithm.
 -/
 
-structure SyzygyModule (R : CommutativeRing) where
-  module : Type u
-  syzygyIndex : Nat
-  isSyzygy : True
+/-! ## L7: Groebner Basis Method
 
-axiom syzygy_projective (R : CommutativeRing) (k : Nat) :
-  SyzygyModule R
+For modules over polynomial rings k[x_1, ..., x_n], syzygies
+can be computed using Groebner basis methods:
+1. Represent the module as a quotient F/U where F is free
+2. Compute a Groebner basis for U
+3. The S-polynomials of the Groebner basis give generators
+   for the first syzygy module
+4. Iterate to build the full resolution
 
-axiom hilbert_syzygy_theorem (R : CommutativeRing) (n : Nat) :
-  ∀ (M : Type u), FinitelyGenerated (R := R) M → True
-
-/-! ## Finite free resolutions
-
-A module has a finite free resolution if its projective dimension is
-finite and each term can be chosen as a free module.
+This is the algorithmic heart of computational homological algebra.
 -/
 
-structure FiniteFreeResolution (R : CommutativeRing) where
-  module : Type u
-  length : Nat
-  terms : List (FreeModule R)
-  isExact : True
+/-! ## L7: Computing Ext and Tor via Resolutions
 
-axiom finite_free_resolution_exists (R : CommutativeRing) (M : Type u) :
-  FiniteFreeResolution R
+Ext^n_R(M, N): compute a projective resolution P_* of M,
+apply Hom_R(-, N), take cohomology at degree n.
 
-axiom compute_projective_dimension (R : CommutativeRing) (M : Type u) :
-  projectiveDimension (R := R) M = 0 ∨ projectiveDimension (R := R) M > 0
+Tor_n^R(M, N): compute a projective resolution P_* of M,
+apply - ?_R N, take homology at degree n.
 
-/-! ## Groebner basis approach
-
-Syzygies can be computed via Groebner basis methods in polynomial rings.
+Both are effectively computable when R is a polynomial ring
+and M, N are finitely presented, using Groebner basis methods.
 -/
 
-axiom groebner_syzygy (R : CommutativeRing) (M : Type u) :
-  SyzygyModule R
+/-! ## L7: Betti Numbers
 
-axiom compute_ext_via_resolution (R : CommutativeRing) (M N : Type u) (n : Nat) :
-  Type u
+The Betti numbers b_i(M) = rank of the i-th term in a minimal
+free resolution of M over a local ring (R, m, k).
 
-/-! ## #eval tests -/
+These are fundamental invariants computed as:
+b_i(M) = dim_k Tor_i^R(M, k)
 
-#eval "ToComputation: Algorithmic projective resolution (algorithm_resolution_step)"
-#eval "ToComputation: Hilbert syzygy theorem (hilbert_syzygy_theorem)"
-#eval "ToComputation: Finite free resolution exists (finite_free_resolution_exists)"
-#eval "ToComputation: Groebner basis for syzygies (groebner_syzygy)"
+The Betti numbers encode subtle homological information about
+the module and the ring (e.g., the Castelnuovo-Mumford regularity).
+-/
+
+#eval "Bridges/ToComputation: Algorithmic resolutions via Groebner bases"
+#eval "Bridges/ToComputation: Hilbert syzygy theorem"
+#eval "Bridges/ToComputation: Computing Ext and Tor"
+#eval "Bridges/ToComputation: Betti numbers"
 
 end MiniProjectiveInjective

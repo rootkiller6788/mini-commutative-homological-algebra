@@ -8,11 +8,11 @@ Hilbert polynomial and Euler characteristic.
 -/
 
 import MiniHomologicalDimensions.Theorems.Main
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Topological Krull Dimension (Spectral Spaces) -/
 

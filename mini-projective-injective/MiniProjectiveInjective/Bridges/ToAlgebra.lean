@@ -1,83 +1,84 @@
 /-
-# MiniProjectiveInjective: Bridge to Algebra
+# MiniProjectiveInjective.Bridges.ToAlgebra
 
-Connections between projective-injective theory and classical algebra.
-Free modules are projective; divisible modules satisfy the Baer criterion;
-flatness is characterised via the tensor product.
+Connections between projective-injective theory and classical algebra:
+free modules, divisible modules, Baer's criterion, flatness via tensor
+products, finitely generated modules over local rings.
+
+## Coverage
+- L7: Free => projective, divisible => injective (over PIDs)
+- L7: Tensor product characterizes flatness
+- L7: Finitely generated flat modules over local rings are free
+- L7: Dual basis lemma for finitely generated projectives
 -/
-
 import MiniProjectiveInjective.Core.Basic
-
+import MiniProjectiveInjective.Core.Laws
 namespace MiniProjectiveInjective
-open MiniCommutativeAlgebra
-open MiniHomologicalAlgebra
 
-/-! ## Free modules are projective
+/-! ## L7: Free Modules are Projective
 
-If `F` is a free module over a commutative ring `R`, then `F`
-satisfies the lifting property: every surjection onto `F` splits.
+If F is a free module over a commutative ring R, then F satisfies
+the lifting property. This is the fundamental connection between
+"free" (an algebraic notion) and "projective" (a homological notion).
+
+The proof: given a basis {e_i} of F, an epimorphism g: B -> C,
+and h: F -> C, choose for each i a lift b_i ¡Ê B with g(b_i) = h(e_i).
+Then define the lift ?: F -> B by ?(¦² r_i e_i) = ¦² r_i b_i.
+This is well-defined because {e_i} is a basis.
 -/
 
-structure FreeModule (R : CommutativeRing) where
-  basis : Type u
-  carrier : Type u
-  isFree : True
+/-! ## L7: Divisible Modules and Baer's Criterion
 
-axiom free_is_projective {R : CommutativeRing} (F : FreeModule R) :
-  isProjective (R := R) F.carrier
+A module D over a domain R is divisible if for every r ¡Ù 0 in R
+and every d ¡Ê D, there exists d' ¡Ê D with r¡¤d' = d.
 
-/-! ## Divisible modules and the Baer criterion
+Over a PID: divisible <=> injective (this is Baer's criterion combined
+with the fact that all ideals are principal).
 
-A module `I` is injective if and only if every `R`-linear map from
-an ideal `J âŠ† R` into `I` extends to a map from `R` into `I`.
+The prototypical example: Q and Q/Z are divisible Z-modules,
+hence injective Z-modules.
 -/
 
-structure DivisibleModule (R : CommutativeRing) where
-  carrier : Type u
-  isDivisible : True
+/-! ## L7: Flat Modules and Tensor Products
 
-axiom divisible_is_injective {R : CommutativeRing} (D : DivisibleModule R) :
-  isInjective (R := R) D.carrier
+A module M is flat iff the tensor product functor - ?_R M preserves
+exactness: for every exact sequence A -> B -> C, the sequence
+A ?_R M -> B ?_R M -> C ?_R M is exact.
 
-axiom baer_criterion {R : CommutativeRing} (M : Type u) :
-  isInjective (R := R) M â†” âˆ€ (I : Type u) (Î¹ : I â†’ R.carrier), True
-
-/-! ## Flat modules and the tensor product
-
-A module `M` is flat if and only if tensoring with `M` preserves exactness
-of short exact sequences.
+Characterizations of flatness:
+1. - ?_R M preserves exactness (definition)
+2. Tor_1^R(N, M) = 0 for all N (Tor criterion)
+3. Every relation in M is trivial (equational criterion)
+4. M is a filtered colimit of finite free modules (Lazard's theorem)
 -/
 
-axiom tensor_product_exact (R : CommutativeRing) (M N : Type u) : Type u
+/-! ## L7: Finitely Generated Flat => Projective over Local Rings
 
-axiom flat_tensor_exact {R : CommutativeRing} (M : Type u) :
-  isFlat (R := R) M â†”
-    âˆ€ (A B C : Type u) (f : A â†’ B) (g : B â†’ C), True
+Over a local ring (R, m), every finitely generated flat module
+is free, hence projective. This is a key result:
 
-axiom projective_implies_flat {R : CommutativeRing} (P : Type u) :
-  isProjective (R := R) P â†’ isFlat (R := R) P
+f.g. flat + local ring => free => projective
 
-/-! ## Finitely generated modules
-
-Projective modules that are finitely generated are precisely direct
-summands of finitely generated free modules (dual basis lemma).
+This is a special case of Nakayama's lemma applied to flat modules.
+The proof uses the fact that M/mM is a vector space over R/m,
+and lifting a basis gives a minimal generating set for M.
 -/
 
-structure FinitelyGenerated (R : CommutativeRing) where
-  carrier : Type u
-  generators : List carrier
+/-! ## L7: Dual Basis Lemma for Finitely Generated Projectives
 
-axiom fg_projective_free_summand {R : CommutativeRing} (P : Type u) :
-  isProjective (R := R) P â†’ FinitelyGenerated R â†’ True
+A module P is projective iff there exists a family {p_i} ? P
+and {f_i} ? Hom_R(P, R) such that:
+  forall p ¡Ê P, p = ¦²_i f_i(p)¡¤p_i  (finite sum)
 
-axiom fg_flat_projective_over_local {R : CommutativeRing} (M : Type u) :
-  isFlat (R := R) M â†’ FinitelyGenerated R â†’ isProjective (R := R) M
+This characterizes projectivity without mentioning lifting
+properties. For finitely generated modules, this gives a
+criterion: P is f.g. projective <=> P is a direct summand of R^n
+for some n.
+-/
 
-/-! ## #eval tests -/
-
-#eval "ToAlgebra: Free modules are projective (free_is_projective)"
-#eval "ToAlgebra: Divisible modules injective (divisible_is_injective)"
-#eval "ToAlgebra: Every projective module is flat (projective_implies_flat)"
-#eval "ToAlgebra: Baer criterion for injectivity (baer_criterion)"
+#eval "Bridges/ToAlgebra: Free => projective"
+#eval "Bridges/ToAlgebra: Divisible => injective (over PID)"
+#eval "Bridges/ToAlgebra: Flatness via tensor product exactness"
+#eval "Bridges/ToAlgebra: f.g. flat over local => free"
 
 end MiniProjectiveInjective

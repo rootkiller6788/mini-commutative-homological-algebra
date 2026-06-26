@@ -7,11 +7,11 @@ Hilbert syzygy theorem, Bass formulas, depth theorems.
 -/
 
 import MiniHomologicalDimensions.Properties.ClassificationData
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Krull's Principal Ideal Theorem -/
 

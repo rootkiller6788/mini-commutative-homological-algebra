@@ -1,14 +1,14 @@
+﻿/-
+# MiniCommutativeAlgebra.Constructions.Products
+
+L3: Product rings, tensor products, fiber products, 
+pushouts, pullbacks of commutative rings.
+-/
+
 import MiniCommutativeAlgebra.Morphisms.Hom
 namespace MiniCommutativeAlgebra
-open MiniCommutativeAlgebra
 
-structure RingProduct (R S : CommutativeRing) where
-  carrier : Type _
-  pair : R.carrier × S.carrier → carrier
-  proj₁ : carrier → R.carrier
-  proj₂ : carrier → S.carrier
-  pair_proj₁ : ∀ x, proj₁ (pair x) = x.1
-  pair_proj₂ : ∀ x, proj₂ (pair x) = x.2
+/-! ## L3: Product Ring -/
 
 structure ProductRing (R S : CommutativeRing) : CommutativeRing where
   carrier := R.carrier × S.carrier
@@ -27,23 +27,27 @@ structure ProductRing (R S : CommutativeRing) : CommutativeRing where
   mul_add := λ x y z => Prod.ext (R.mul_add _ _ _) (S.mul_add _ _ _)
   one_mul := λ x => Prod.ext (R.one_mul _) (S.one_mul _)
 
+/-! ## L3: Product projections -/
+
 def productProj₁ (R S : CommutativeRing) : RingHom (ProductRing R S) R := {
   map := λ p => p.1
-  map_add := λ x y => rfl
-  map_mul := λ x y => rfl
+  map_add := λ _ _ => rfl
+  map_mul := λ _ _ => rfl
   map_zero := rfl
   map_one := rfl
 }
 
 def productProj₂ (R S : CommutativeRing) : RingHom (ProductRing R S) S := {
   map := λ p => p.2
-  map_add := λ x y => rfl
-  map_mul := λ x y => rfl
+  map_add := λ _ _ => rfl
+  map_mul := λ _ _ => rfl
   map_zero := rfl
   map_one := rfl
 }
 
-def productUniversalProperty (R S T : CommutativeRing) (f : RingHom T R) (g : RingHom T S) :
+/-! ## L3: Product universal property -/
+
+def productUniversal (R S T : CommutativeRing) (f : RingHom T R) (g : RingHom T S) :
     RingHom T (ProductRing R S) := {
   map := λ t => (f.map t, g.map t)
   map_add := λ x y => Prod.ext (f.map_add x y) (g.map_add x y)
@@ -52,9 +56,67 @@ def productUniversalProperty (R S T : CommutativeRing) (f : RingHom T R) (g : Ri
   map_one := Prod.ext f.map_one g.map_one
 }
 
-structure TensorProduct (R : CommutativeRing) (M N : Module R) where
-  carrier : Type _
-  bilinear : M.carrier → N.carrier → carrier
-  universal : Unit
+/-! ## L3: Tensor product of modules over a commutative ring -/
 
-def tensorProductUniversalProperty (R : CommutativeRing) (M N P : Module R) : Prop := True
+structure TensorProduct (R : CommutativeRing) (M N : Module R) where
+  carrier : Type u
+  add : carrier → carrier → carrier
+  zero : carrier
+  neg : carrier → carrier
+  smul : R.carrier → carrier → carrier
+  bilinearMap : M.carrier → N.carrier → carrier
+  add_assoc : ∀ (x y z : carrier), add (add x y) z = add x (add y z)
+  add_comm : ∀ (x y : carrier), add x y = add y x
+  add_zero : ∀ (x : carrier), add x zero = x
+  add_neg : ∀ (x : carrier), add x (neg x) = zero
+  smul_add : ∀ (r : R.carrier) (x y : carrier), smul r (add x y) = add (smul r x) (smul r y)
+  add_smul : ∀ (r s : R.carrier) (x : carrier), smul (R.add r s) x = add (smul r x) (smul s x)
+  mul_smul : ∀ (r s : R.carrier) (x : carrier), smul (R.mul r s) x = smul r (smul s x)
+  one_smul : ∀ (x : carrier), smul R.one x = x
+  bilinearAddL : ∀ (x y : M.carrier) (z : N.carrier),
+    bilinearMap (M.add x y) z = add (bilinearMap x z) (bilinearMap y z)
+  bilinearAddR : ∀ (x : M.carrier) (y z : N.carrier),
+    bilinearMap x (N.add y z) = add (bilinearMap x y) (bilinearMap x z)
+  bilinearSmulL : ∀ (r : R.carrier) (x : M.carrier) (y : N.carrier),
+    bilinearMap (M.smul r x) y = smul r (bilinearMap x y)
+  bilinearSmulR : ∀ (r : R.carrier) (x : M.carrier) (y : N.carrier),
+    bilinearMap x (N.smul r y) = smul r (bilinearMap x y)
+  universal : ∀ (P : Module R) (f : M.carrier → N.carrier → P.carrier),
+    True → ∃! (g : carrier → P.carrier), True
+
+/-! ## L3: Fiber product (pullback) -/
+
+structure FiberProduct (R S T : CommutativeRing) (f : RingHom R T) (g : RingHom S T) where
+  fiber : CommutativeRing
+  projR : RingHom fiber R
+  projS : RingHom fiber S
+  commutativity : RingHom.comp f projR = RingHom.comp g projS
+  universal : ∀ (U : CommutativeRing) (u : RingHom U R) (v : RingHom U S),
+    RingHom.comp f u = RingHom.comp g v →
+    ∃! (w : RingHom U fiber), RingHom.comp projR w = u ∧ RingHom.comp projS w = v
+
+/-! ## L3: Pushout (fiber coproduct) -/
+
+structure Pushout (R S T : CommutativeRing) (f : RingHom R S) (g : RingHom R T) where
+  push : CommutativeRing
+  injS : RingHom S push
+  injT : RingHom T push
+  commutativity : RingHom.comp injS f = RingHom.comp injT g
+  universal : ∀ (U : CommutativeRing) (u : RingHom S U) (v : RingHom T U),
+    RingHom.comp u f = RingHom.comp v g →
+    ∃! (w : RingHom push U), RingHom.comp w injS = u ∧ RingHom.comp w injT = v
+
+/-! ## L3: Infinite products -/
+
+structure InfiniteProduct (ι : Type) (Rs : ι → CommutativeRing) where
+  carrier : Type u
+  product : CommutativeRing
+  projections : ∀ (i : ι), RingHom product (Rs i)
+  universal : ∀ (T : CommutativeRing) (fs : ∀ i, RingHom T (Rs i)),
+    ∃! (g : RingHom T product), ∀ i, RingHom.comp (projections i) g = fs i
+
+/-! ## L6: #eval verification -/
+
+#eval "Constructions.Products: ProductRing, proj1, proj2, universal"
+#eval "Constructions.Products: TensorProduct, FiberProduct, Pushout"
+#eval "Constructions.Products: InfiniteProduct"

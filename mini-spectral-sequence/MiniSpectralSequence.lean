@@ -1,6 +1,8 @@
 import MiniSpectralSequence.Core.Basic
 import MiniSpectralSequence.Core.Objects
 import MiniSpectralSequence.Core.Laws
+import MiniSpectralSequence.Core.Category
+import MiniSpectralSequence.Core.Exactness
 import MiniSpectralSequence.Morphisms.Hom
 import MiniSpectralSequence.Morphisms.Iso
 import MiniSpectralSequence.Morphisms.Equivalence
@@ -11,6 +13,7 @@ import MiniSpectralSequence.Constructions.DoubleComplex
 import MiniSpectralSequence.Properties.Convergence
 import MiniSpectralSequence.Properties.Collapse
 import MiniSpectralSequence.Properties.Degeneration
+import MiniSpectralSequence.Properties.EdgeMap
 import MiniSpectralSequence.Theorems.Grothendieck
 import MiniSpectralSequence.Theorems.Leray
 import MiniSpectralSequence.Theorems.Serre

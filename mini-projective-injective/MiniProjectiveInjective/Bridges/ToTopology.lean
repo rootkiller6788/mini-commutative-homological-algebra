@@ -1,113 +1,95 @@
 /-
-# MiniProjectiveInjective: Bridge to Topology
+# MiniProjectiveInjective.Bridges.ToTopology
 
-Topological analogies: CW complexes as free resolutions, covering spaces
-as projective covers, and cohomological dimension as a topological invariant.
+Topological connections: CW complexes as free resolutions, covering
+spaces as projective covers, cohomological dimension, and sheaf
+cohomology.
+
+## Coverage
+- L8: CW complexes and cellular chain complexes (free resolutions)
+- L8: Covering spaces and projective modules
+- L8: Cohomological dimension of groups (Eilenberg-Ganea)
+- L8: Sheaf cohomology and injective dimension
 -/
-
 import MiniProjectiveInjective.Core.Basic
-
 namespace MiniProjectiveInjective
-open MiniCommutativeAlgebra
-open MiniHomologicalAlgebra
 
-/-! ## CW complexes and free resolutions
+/-! ## L8: CW Complexes and Free Resolutions
 
-A CW complex is built by attaching cells of increasing dimension,
-analogous to building a free resolution degree by degree. The cellular
-chain complex computes singular homology.
+A CW complex X is built by attaching cells of increasing dimension:
+X^(0) ? X^(1) ? ... ? X.
+
+The cellular chain complex C_*(X) is a free abelian group in each
+degree (free on the n-cells), making it a free resolution of Z
+over the group ring Z[¦Ð_1(X)] when X is a K(G,1) space.
+
+The analogy:
+- CW complex cells <-> free generators
+- Cellular boundary maps <-> differentials
+- Homology of the chain complex <-> singular homology
 -/
 
-structure CWComplex where
-  skeletons : Nat â†’ Type u
-  attaching_maps : âˆ€ (n : Nat), skeletons (n+1) â†’ skeletons n
+/-! ## L8: Covering Spaces and Projective Modules
 
-structure CellularChainComplex (X : CWComplex) where
-  chainGroups : Nat â†’ Type u
-  boundary : âˆ€ (n : Nat), chainGroups (n+1) â†’ chainGroups n
-  dd_zero : âˆ€ (n : Nat) (x : chainGroups (n+2)), boundary n (boundary (n+1) x) = 0
+A covering space p: Y -> X induces a module structure:
+¦£(Y) (continuous sections) is a projective module over C(X).
 
-axiom cw_free_resolution_analogy (X : CWComplex) :
-  âˆ€ (n : Nat), isProjective (R := {carrier := X.skeletons 0,
-    add := by axiom, mul := by axiom, zero := by axiom, one := by axiom,
-    neg := by axiom, add_assoc := by axiom, add_comm := by axiom,
-    add_zero := by axiom, add_neg := by axiom, mul_assoc := by axiom,
-    mul_comm := by axiom, mul_one := by axiom, mul_add := by axiom,
-    one_mul := by axiom} : CommutativeRing) (X.skeletons n)
+The group of deck transformations acts freely, mirroring the
+dual basis lemma: existence of a "dual basis" of maps ¦£(Y) -> C(X)
+witnessing projectivity.
 
-/-! ## Covering spaces and projective modules
-
-A covering space `p : Y -> X` induces a projective module structure
-on the ring of continuous functions. The group of deck transformations
-acts freely on the covering space, mirroring the dual basis lemma
-for projective modules.
+This is a topological manifestation of the correspondence
+between fiber bundles and projective modules (Swan's theorem
+in the principal bundle / covering space context).
 -/
 
-structure CoveringSpace (X : Type u) where
-  totalSpace : Type u
-  projection : totalSpace â†’ X
-  isCovering : True
+/-! ## L8: Cohomological Dimension of Groups
 
-axiom covering_as_projective (X : Type u) (Y : CoveringSpace X) :
-  isProjective (R := {carrier := X,
-    add := by axiom, mul := by axiom, zero := by axiom, one := by axiom,
-    neg := by axiom, add_assoc := by axiom, add_comm := by axiom,
-    add_zero := by axiom, add_neg := by axiom, mul_assoc := by axiom,
-    mul_comm := by axiom, mul_one := by axiom, mul_add := by axiom,
-    one_mul := by axiom} : CommutativeRing) Y.totalSpace
+The cohomological dimension cd(G) of a group G is the length
+of the shortest projective resolution of the trivial ZG-module Z:
 
-/-! ## Cohomological dimension
+cd(G) = min{n | exists projective resolution of Z of length n}
 
-The cohomological dimension of a group `G` is the length of the shortest
-projective resolution of the trivial `ZG`-module `Z`. This equals the
-geometric dimension when `G` is torsion-free (Eilenberg-Ganea).
+When G is torsion-free, cd(G) equals the geometric dimension
+gd(G) (minimal dimension of a K(G,1) CW complex), by the
+Eilenberg-Ganea theorem.
+
+Examples:
+- cd(Z) = 1 (the circle S^1 is a K(Z,1))
+- cd(Z^n) = n (the n-torus is a K(Z^n,1))
+- cd(F_n) = 1 (free groups, graphs are K(F_n,1))
 -/
 
-structure Group where
-  carrier : Type u
-  mul : carrier â†’ carrier â†’ carrier
-  one : carrier
-  inv : carrier â†’ carrier
+/-! ## L8: Sheaf Cohomology and Injective Dimension
 
-axiom cohomological_dimension (G : Group) : Int
+For a topological space X with structure sheaf O_X, the
+cohomology groups H^i(X, F) are computed via injective
+resolutions of sheaves F.
 
-axiom eilenberg_ganea_theorem (G : Group) :
-  cohomological_dimension G = projectiveDimension (R :=
-    {carrier := G.carrier, add := by axiom, mul := by axiom,
-     zero := by axiom, one := by axiom, neg := by axiom,
-     add_assoc := by axiom, add_comm := by axiom,
-     add_zero := by axiom, add_neg := by axiom,
-     mul_assoc := by axiom, mul_comm := by axiom,
-     mul_one := by axiom, mul_add := by axiom,
-     one_mul := by axiom} : CommutativeRing) G.carrier
+The cohomological dimension of X is:
+dim_{coh}(X) = max{i | exists sheaf F with H^i(X, F) ¡Ù 0}
 
-/-! ## Sheaf cohomology and injective dimension
-
-The injective dimension of the structure sheaf `O_X` measures the
-topological complexity of the space `X` via sheaf cohomology.
+For a smooth manifold of dimension n, dim_{coh}(X) = n,
+and sheaf cohomology coincides with singular cohomology
+(for constant sheaves), de Rham cohomology, and Cech
+cohomology (for nice spaces).
 -/
 
-structure TopologicalSpace where
-  carrier : Type u
-  opens : carrier â†’ Prop
+/-! ## L8: Verdier Duality and Grothendieck's Six Operations
 
-axiom sheaf_cohomology_dimension (X : TopologicalSpace) : Int
+In the derived category of sheaves on a locally compact space,
+Verdier duality provides a dualizing complex ¦Ø_X and an
+adjunction:
+RHom(Rf_! F, G) ? RHom(F, f^! G)
 
-axiom cohomology_equals_injective_dim (X : TopologicalSpace) :
-  sheaf_cohomology_dimension X = injectiveDimension (R :=
-    {carrier := X.carrier, add := by axiom, mul := by axiom,
-     zero := by axiom, one := by axiom, neg := by axiom,
-     add_assoc := by axiom, add_comm := by axiom,
-     add_zero := by axiom, add_neg := by axiom,
-     mul_assoc := by axiom, mul_comm := by axiom,
-     mul_one := by axiom, mul_add := by axiom,
-     one_mul := by axiom} : CommutativeRing) X.carrier
+Projective and injective resolutions in the sheaf category
+are essential for defining the six operations (f^*, f_*, f_!, f^!,
+?, RHom) that form the backbone of modern sheaf theory.
+-/
 
-/-! ## #eval tests -/
-
-#eval "ToTopology: CW complex â†” free resolution (cw_free_resolution_analogy)"
-#eval "ToTopology: Covering spaces are projective (covering_as_projective)"
-#eval "ToTopology: Cohomological dimension = projective dimension (eilenberg_ganea_theorem)"
-#eval "ToTopology: Sheaf cohomology â†” injective dimension (cohomology_equals_injective_dim)"
+#eval "Bridges/ToTopology: CW complexes = free resolutions"
+#eval "Bridges/ToTopology: Covering spaces = projective modules"
+#eval "Bridges/ToTopology: Cohomological dimension = geometric dimension"
+#eval "Bridges/ToTopology: Sheaf cohomology via injective resolutions"
 
 end MiniProjectiveInjective

@@ -7,11 +7,11 @@ Quasi-isomorphism categories and homological dimension spectra.
 -/
 
 import MiniHomologicalDimensions.Morphisms.Iso
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Homological Dimension Spectrum -/
 

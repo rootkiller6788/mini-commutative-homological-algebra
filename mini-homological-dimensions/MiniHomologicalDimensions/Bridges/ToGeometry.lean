@@ -8,11 +8,11 @@ Blow-ups and resolution of singularities.
 -/
 
 import MiniHomologicalDimensions.Theorems.Main
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Cohen-Macaulay and Gorenstein Schemes -/
 

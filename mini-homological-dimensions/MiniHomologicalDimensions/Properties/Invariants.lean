@@ -7,11 +7,11 @@ Computation of these invariants and their relationships.
 -/
 
 import MiniHomologicalDimensions.Constructions.Universal
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Krull Dimension as Invariant -/
 

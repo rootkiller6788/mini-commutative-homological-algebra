@@ -7,11 +7,11 @@ Grothendieck's local duality and dualizing complexes.
 -/
 
 import MiniHomologicalDimensions.Theorems.Basic
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Universal Property of Minimal Free Resolutions -/
 

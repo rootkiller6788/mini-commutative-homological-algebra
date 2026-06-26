@@ -7,11 +7,11 @@ Hilbert-Burch matrices and determinantal rings.
 -/
 
 import MiniHomologicalDimensions.Properties.Preservation
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Cohen-Macaulay Classification -/
 

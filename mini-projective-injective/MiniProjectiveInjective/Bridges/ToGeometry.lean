@@ -1,86 +1,92 @@
 /-
-# MiniProjectiveInjective: Bridge to Geometry
+# MiniProjectiveInjective.Bridges.ToGeometry
 
-Geometric interpretations: projective modules as vector bundles (Swan's
-theorem), injective sheaves, and homological dimensions as smoothness
-invariants of algebraic varieties.
+Geometric interpretations: projective modules as vector bundles
+(Swan's theorem), locally free sheaves, Serre's theorem on
+projective space, and homological dimensions as smoothness invariants.
+
+## Coverage
+- L8: Swan's theorem: vector bundles = projective modules
+- L8: Locally free sheaves and Serre's theorem
+- L8: Smoothness and global dimension
+- L8: Flabby sheaves and injective resolutions
 -/
-
 import MiniProjectiveInjective.Core.Basic
-
 namespace MiniProjectiveInjective
-open MiniCommutativeAlgebra
-open MiniHomologicalAlgebra
 
-/-! ## Swan's theorem: vector bundles and projective modules
+/-! ## L8: Swan's Theorem (Vector Bundles = Projective Modules)
 
-For a compact Hausdorff space `X`, the category of real vector bundles
-over `X` is equivalent to the category of finitely generated projective
-modules over `C(X, R)`. This is the topological precursor to Serre's theorem.
+For a compact Hausdorff space X, the category of real vector
+bundles over X is equivalent to the category of finitely generated
+projective modules over C(X, R).
+
+This is the topological precursor to Serre's algebraic geometry
+version. The correspondence:
+- Vector bundle E -> X  <->  ¦£(E) (sections) as projective C(X)-module
+- Whitney sum ¨’  <->  direct sum of modules
+- Tensor product ?  <->  tensor product of modules
+
+This links topological K-theory (Grothendieck group of vector
+bundles) with algebraic K-theory (Grothendieck group of projective
+modules).
 -/
 
-structure CompactHausdorffSpace where
-  carrier : Type u
+/-! ## L8: Locally Free Sheaves (Serre's Theorem)
 
-structure VectorBundle (X : CompactHausdorffSpace) where
-  totalSpace : Type u
-  baseMap : totalSpace â†’ X.carrier
-  rank : Nat
+On an affine algebraic variety X = Spec(R), a coherent sheaf F
+is locally free (a vector bundle in algebraic geometry) iff the
+corresponding R-module M = ¦£(X, F) is finitely generated projective.
 
-axiom swan_theorem (X : CompactHausdorffSpace) :
-  âˆ€ (E : VectorBundle X), isProjective (R := âŸ¨X.carrier, (Â·+Â·), (Â·*Â·), 0, 1, (Î» x => -x),
-    by axiom, by axiom, by axiom, by axiom, by axiom, by axiom, by axiom, by axiom, by axiomâŸ©)
-    E.totalSpace
+Serre's theorem (1955): For R = k[x_0, ..., x_n]/I (homogeneous
+coordinate ring of a projective variety), there is an equivalence
+between coherent sheaves on Proj(R) and graded R-modules modulo
+finite length modules.
 
-/-! ## Locally free sheaves
-
-A coherent sheaf on an algebraic variety is locally free if and only if
-the corresponding module of global sections is projective (Serre).
+This is the foundation of modern algebraic geometry via sheaf theory.
 -/
 
-structure CoherentSheaf (R : CommutativeRing) where
-  sections : Type u
+/-! ## L8: Smoothness and Global Dimension
 
-axiom locally_free_sheaf_projective {R : CommutativeRing} (F : CoherentSheaf R) :
-  isProjective (R := R) F.sections
+A Noetherian local ring R is regular (corresponds to a smooth point
+in algebraic geometry) iff its global dimension is finite, in which
+case gldim(R) = Krull dim(R).
 
-axiom serre_theorem_projective_space (R : CommutativeRing) (d : Nat) :
-  globalDimension R = d
+This is the Auslander-Buchsbaum-Serre theorem, connecting:
+- Homological algebra (global dimension)
+- Commutative algebra (regular local rings)
+- Algebraic geometry (smoothness)
 
-/-! ## Injective sheaves and flabby resolutions
-
-Injective objects in the category of sheaves correspond to flabby sheaves.
-Every sheaf embeds into a flabby sheaf, giving rise to flabby resolutions.
+For the polynomial ring k[x_1, ..., x_n], gldim = n, corresponding
+to the fact that affine n-space A^n is smooth of dimension n.
 -/
 
-structure FlabbySheaf (R : CommutativeRing) where
-  sheaf : CoherentSheaf R
-  isFlabby : True
+/-! ## L8: Flabby Sheaves and Godement Resolutions
 
-axiom flabby_is_injective {R : CommutativeRing} (F : FlabbySheaf R) :
-  isInjective (R := R) F.sheaf.sections
+In sheaf theory, injective objects correspond to flabby sheaves
+(sheaves F where F(U) -> F(V) is surjective for all inclusions V ? U).
 
-axiom flabby_resolution {R : CommutativeRing} (F : CoherentSheaf R) :
-  InjectiveResolution F.sections
-
-/-! ## Geometric interpretation of resolutions
-
-Projective resolutions of a module correspond geometrically to
-locally free resolutions of the associated sheaf. Injective resolutions
-correspond to flabby or Godement resolutions.
+Every sheaf embeds into a flabby sheaf (the Godement sheaf),
+giving rise to the canonical flabby (Godement) resolution.
+This is the sheaf-theoretic analogue of injective resolutions
+in module categories.
 -/
 
-axiom geometric_resolution_correspondence (R : CommutativeRing) (M : Type u) :
-  ProjectiveResolution M â†’ InjectiveResolution M
+/-! ## L8: De Rham and Dolbeault Resolutions
 
-axiom smoothness_and_global_dimension (R : CommutativeRing) :
-  globalDimension R = 0 â†” True
+The de Rham complex ¦¸^0 -> ¦¸^1 -> ... on a smooth manifold
+is a resolution of the constant sheaf R by fine sheaves.
+Since fine sheaves are acyclic for the global sections functor,
+this gives a concrete acyclic resolution for computing
+sheaf cohomology.
 
-/-! ## #eval tests -/
+This connects homological algebra (resolutions) with differential
+geometry (de Rham cohomology) and complex geometry (Dolbeault
+cohomology).
+-/
 
-#eval "ToGeometry: Swan's theorem -- vector bundles are projective (swan_theorem)"
-#eval "ToGeometry: Locally free sheaves are projective (locally_free_sheaf_projective)"
-#eval "ToGeometry: Flabby sheaves are injective (flabby_is_injective)"
-#eval "ToGeometry: Smoothness â†” global dimension (smoothness_and_global_dimension)"
+#eval "Bridges/ToGeometry: Swan theorem (vector bundles = projective)"
+#eval "Bridges/ToGeometry: Serre theorem (locally free sheaves)"
+#eval "Bridges/ToGeometry: Smoothness = finite global dimension"
+#eval "Bridges/ToGeometry: Flabby sheaves and Godement resolutions"
 
 end MiniProjectiveInjective

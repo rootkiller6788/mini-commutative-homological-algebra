@@ -7,11 +7,11 @@ infinite projective dimension, failure of Auslander-Buchsbaum.
 -/
 
 import MiniHomologicalDimensions.Examples.Standard
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Non-Cohen-Macaulay: k[x,y]/(x², xy) (dim=1, depth=0) -/
 

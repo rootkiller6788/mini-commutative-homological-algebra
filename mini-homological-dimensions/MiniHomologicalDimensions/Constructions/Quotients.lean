@@ -7,11 +7,11 @@ Localization and completion effects on dimensions.
 -/
 
 import MiniHomologicalDimensions.Constructions.Subobjects
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Quotient by Regular Element -/
 

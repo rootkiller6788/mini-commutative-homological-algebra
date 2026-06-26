@@ -8,11 +8,11 @@ Mapping cones and homological dimensions.
 -/
 
 import MiniHomologicalDimensions.Morphisms.Iso
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Tensor Product of Resolutions -/
 

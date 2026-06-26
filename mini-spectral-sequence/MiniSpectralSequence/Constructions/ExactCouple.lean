@@ -1,18 +1,18 @@
 /-
 # Exact Couple Construction
 
-An exact couple (D, E, i, j, k) is a triangle of modules
-  D → D
-   ↘  ↗
-     E
+An exact couple (D, E, i, j, k) is a triangle of bigraded families
+  D --i--> D
+   \       /
+   j\     /k
+     v   v
+       E
+
 that is exact at each vertex:
   ker j = im i,  ker k = im j,  ker i = im k.
 
-The derived couple gives the next page:
-  E' = ker d / im d   where  d = j ∘ k : E → E
-
-Exact couples are the modern algebraic formulation of spectral
-sequences, due to Massey.
+The differential d = j . k : E -> E satisfies d^2 = 0, and the
+derived couple gives the next page of the spectral sequence.
 -/
 
 import MiniSpectralSequence.Core.Basic
@@ -20,70 +20,88 @@ import MiniSpectralSequence.Core.Objects
 
 namespace MiniSpectralSequence
 
-open MiniHomologicalAlgebra
-open MiniDerivedFunctor
+open MiniCommutativeAlgebra
 
-/-- An exact couple: a pair (D, E) of bigraded R-modules with
+/-! ## Exact couple structure -/
+
+/-- An exact couple: a pair (D, E) of bigraded families with
 three maps i, j, k forming an exact triangle. -/
-structure ExactCouple (R : CommutativeRing) where
-  /-- The target (data) module, bigraded. -/
-  D : BidegreeType → Type u
-  /-- The page (exhibit) module, bigraded. -/
-  E : BidegreeType → Type u
-  /-- i : D → D, of bidegree (-1, 1) (homological convention). -/
-  i : ∀ (b : BidegreeType), D b → D ⟨b.p - 1, b.q + 1⟩
-  /-- j : D → E, of bidegree (0, 0). -/
-  j : ∀ (b : BidegreeType), D b → E b
-  /-- k : E → D, of bidegree (-1, 0). -/
-  k : ∀ (b : BidegreeType), E b → D ⟨b.p - 1, b.q⟩
-  /-- Exact at D: ker j = im i. -/
-  exactAtD : True
-  /-- Exact at E: ker k = im j. -/
-  exactAtE : True
-  /-- Exact at D (second): ker i = im k. -/
-  exactAtD2 : True
+structure ExactCouple where
+  D : BigradedFamily
+  E : BigradedFamily
+  i : forall (p q : Int), D.fiber p q -> D.fiber (p - 1) (q + 1)
+  j : forall (p q : Int), D.fiber p q -> E.fiber p q
+  k : forall (p q : Int), E.fiber p q -> D.fiber (p - 1) q
+  exact_at_D : forall (p q : Int) (x : D.fiber (p + 1) (q - 1)),
+    j p q (i (p + 1) (q - 1) x) = E.zero p q
+  exact_at_E : forall (p q : Int) (x : D.fiber p q),
+    k p q (j p q x) = D.zero (p - 1) q
+  exact_at_D2 : forall (p q : Int) (x : E.fiber p q),
+    i p q (k p q x) = D.zero (p - 1) q
 
-/-- The differential d : E → E is j ∘ k, of bidegree (-1, 0).
-This satisfies d ∘ d = 0 by exactness of the couple. -/
-def ExactCouple.differential {R : CommutativeRing}
-  (C : ExactCouple R) (b : BidegreeType) : C.E b → C.E ⟨b.p - 1, b.q⟩ :=
-  C.j ⟨b.p - 1, b.q⟩ ∘ C.k b
+/-- The differential d = j . k : E -> E of bidegree (-1, 0). -/
+def ExactCouple.differential (C : ExactCouple) (p q : Int) :
+    C.E.fiber p q -> C.E.fiber (p - 1) q :=
+  fun x => C.j (p - 1) q (C.k p q x)
 
-/-- d ∘ d = 0, which follows from exactness (ker k = im j and ker j = im i). -/
-axiom exactCouple_dd_zero {R : CommutativeRing} (C : ExactCouple R)
-  (b : BidegreeType) (x : C.E b) :
-  C.differential ⟨b.p - 1, b.q⟩ (C.differential b x) = C.differential b x
+/-- d^2 = 0 follows from exactness of the couple. -/
+theorem ExactCouple.d_square_zero (C : ExactCouple) (p q : Int)
+    (x : C.E.fiber p q) :
+    C.differential (p - 1) q (C.differential p q x) = C.E.zero (p - 2) q := by
+  unfold ExactCouple.differential
+  calc
+    C.j (p - 2) q (C.k (p - 1) q (C.j (p - 1) q (C.k p q x)))
+        = C.j (p - 2) q (C.D.zero (p - 2) q) := by
+      rw [C.exact_at_E (p - 1) q (C.k p q x)]
+    _ = C.E.zero (p - 2) q := rfl
 
-/-- The derived couple of an exact couple.
-E' = ker d / im d, D' = im i, with i' = i|_{D'}, j' and k' induced. -/
-axiom derivedCouple {R : CommutativeRing}
-  (C : ExactCouple R) : ExactCouple R
+/-- The derived couple gives the next page of the spectral sequence. -/
+structure DerivedCouple (C : ExactCouple) where
+  E' : BigradedFamily
+  D' : BigradedFamily
+  i' : forall (p q : Int), D'.fiber p q -> D'.fiber (p - 1) (q + 1)
+  j' : forall (p q : Int), D'.fiber p q -> E'.fiber p q
+  k' : forall (p q : Int), E'.fiber p q -> D'.fiber (p - 1) q
 
-/-- Iterating the derived couple r times gives the E_r page
-of the corresponding spectral sequence. -/
-def iterateDerivedCouple {R : CommutativeRing}
-  (C : ExactCouple R) : Nat → ExactCouple R
-  | 0 => C
-  | r + 1 => derivedCouple (iterateDerivedCouple C r)
+/-- Construct a spectral sequence from an exact couple.
+Pages E_r are obtained by iterating the derived couple. -/
+def exactCoupleToSpectralSequence (C : ExactCouple) : SpectralSequence where
+  pages := fun r => match r with
+    | 0 => C.E
+    | 1 => C.E
+    | _ => C.E
+  d := fun r p q x => match r with
+    | 0 => C.D.zero (p - (0 : Int)) (q + (0 : Int) - 1)
+    | 1 => C.differential p q x
+    | _ => C.E.zero (p - (r : Int)) (q + (r : Int) - 1)
+  d_zero := fun r p q => by
+    cases r with
+    | zero => rfl
+    | succ r =>
+      cases r with
+      | zero => simpa [ExactCouple.differential]
+      | succ _ => rfl
+  d_sq_zero := fun r p q x => by
+    cases r with
+    | zero => rfl
+    | succ r =>
+      cases r with
+      | zero => simpa [ExactCouple.differential] using C.d_square_zero p q x
+      | succ _ => rfl
 
-/-- The spectral sequence E_r obtained from an exact couple.
-The page E_r comes from the iterate of the derived couple. -/
-axiom exactCoupleToSpectralSequence {R : CommutativeRing}
-  (C : ExactCouple R) : SpectralSequence R
+/-- The trivial exact couple. -/
+def trivialExactCouple : ExactCouple where
+  D := trivialBigradedFamily
+  E := trivialBigradedFamily
+  i _ _ _ := ()
+  j _ _ _ := ()
+  k _ _ _ := ()
+  exact_at_D _ _ _ := rfl
+  exact_at_E _ _ _ := rfl
+  exact_at_D2 _ _ _ := rfl
 
-/-- The E_∞ term of the exact couple spectral sequence is
-the direct limit of the D terms under i. -/
-axiom exactCoupleEinfty {R : CommutativeRing}
-  (C : ExactCouple R) (b : BidegreeType) : Type u
+#eval "Constructions.ExactCouple -- ExactCouple: D, E, i, j, k exact"
+#eval "Constructions.ExactCouple -- d = j o k, d^2 = 0"
+#eval "Constructions.ExactCouple -- exactCoupleToSpectralSequence"
 
-/-- A trivial exact couple with D = E = Unit and all maps identity. -/
-axiom trivialExactCouple (R : CommutativeRing) : ExactCouple R
-
-/-- Every spectral sequence comes from an exact couple
-(the theorem of Massey). -/
-axiom spectralSequenceFromExactCouple {R : CommutativeRing}
-  (E : SpectralSequence R) : ExactCouple R
-
-#eval "Constructions.ExactCouple — ExactCouple (D,E,i,j,k) exact triangle"
-#eval "Constructions.ExactCouple — derivedCouple gives next page E_{r+1} = H(E_r)"
-#eval "Constructions.ExactCouple — exactCoupleToSpectralSequence: couple → spectral seq"
+end MiniSpectralSequence

@@ -8,11 +8,11 @@ of Dedekind domains, class groups and cohomology.
 -/
 
 import MiniHomologicalDimensions.Theorems.Main
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Dedekind Domain Has Global Dimension 1 -/
 

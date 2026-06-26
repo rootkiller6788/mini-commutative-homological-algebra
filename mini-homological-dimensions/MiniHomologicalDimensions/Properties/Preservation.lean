@@ -7,11 +7,11 @@ regular sequences, faithfully flat extensions.
 -/
 
 import MiniHomologicalDimensions.Properties.Invariants
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Preservation under Localization -/
 

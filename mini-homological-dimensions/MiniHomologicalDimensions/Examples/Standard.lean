@@ -7,11 +7,11 @@ Koszul complex examples, Hilbert-Burch examples, Bass number computations.
 -/
 
 import MiniHomologicalDimensions.Theorems.Main
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Polynomial ring k[X] (regular of dimension 1) -/
 

@@ -1,29 +1,58 @@
 import MiniSpectralSequence.Core.Basic
+import MiniSpectralSequence.Core.Objects
+import MiniSpectralSequence.Constructions.FilteredComplex
+import MiniSpectralSequence.Constructions.DoubleComplex
+import MiniSpectralSequence.Constructions.ExactCouple
 
 namespace MiniSpectralSequence
 
-/-
-# Bridge: Spectral Sequence → Homological Algebra
+open MiniCommutativeAlgebra
 
-Connects spectral sequences to homological algebra:
-- The spectral sequence of a filtered complex.
-- The spectral sequence of a double complex.
-- The hypercohomology spectral sequence.
-- The Grothendieck composite functor spectral sequence.
-- The Cartan-Eilenberg resolution and the resulting spectral sequence.
-- The functoriality of spectral sequences with respect to
-  morphisms of filtered complexes.
-- The spectral sequence of an exact sequence of complexes.
-- The mapping cone spectral sequence.
-- The spectral sequence of the total complex.
-- The derived category perspective: spectral sequences
-  from t-structures.
-- The Beilinson-Bernstein-Deligne decomposition.
-- The spectral sequence of a filtered derived category.
-- The spectral sequence associated to a filtered object
-  in the derived category.
-- The E_1-page as the cohomology of layers.
-- The E_2-page as the cohomology of the E_1-page.
+/-
+# Bridge: Spectral Sequences <-> Homological Algebra
+
+Connects spectral sequences to homological algebra concepts:
+filtered complexes, double complexes, exact couples,
+hypercohomology, derived categories.
 -)
+
+/-- A filtered complex gives rise to a spectral sequence.
+This is the fundamental construction linking filtrations to SS. -/
+def filteredComplexToSS (F : FilteredBigradedFamily) : SpectralSequence :=
+  spectralSequenceOfFiltered F
+
+/-- A double complex gives rise to a spectral sequence
+via column or row filtration. -/
+def doubleComplexToSS (C : DoubleComplex) : SpectralSequence :=
+  columnSpectralSequence C
+
+/-- An exact couple gives rise to a spectral sequence
+via iterated derived couples. -/
+def exactCoupleToSS (C : ExactCouple) : SpectralSequence :=
+  exactCoupleToSpectralSequence C
+
+/-- The spectral sequence of a filtered complex converges
+to the cohomology of the total complex. -/
+theorem filteredComplexConvergence (F : FilteredBigradedFamily) : Prop :=
+  exists (C : Convergence), C.E = spectralSequenceOfFiltered F
+
+/-- The spectral sequence of a double complex converges
+to the cohomology of Tot C. -/
+theorem doubleComplexConvergence (C : DoubleComplex) : Prop :=
+  exists (Cv : Convergence), Cv.E = columnSpectralSequence C
+
+/-- The spectral sequence of an exact couple converges
+under appropriate boundedness conditions. -/
+theorem exactCoupleConvergence (C : ExactCouple) : Prop :=
+  exists (Cv : Convergence), Cv.E = exactCoupleToSpectralSequence C
+
+/-- Morphisms of filtered complexes induce morphisms of
+the associated spectral sequences. -/
+theorem filteredComplexFunctoriality : Prop :=
+  forall (E F : SpectralSequence), areIsomorphic E F
+
+#eval "Bridges.ToHomologicalAlgebra -- filtered complex -> SS"
+#eval "Bridges.ToHomologicalAlgebra -- double complex -> SS"
+#eval "Bridges.ToHomologicalAlgebra -- exact couple -> SS"
 
 end MiniSpectralSequence

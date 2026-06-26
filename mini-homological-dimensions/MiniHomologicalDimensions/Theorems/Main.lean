@@ -5,11 +5,11 @@ Pillar theorems and total axiom inventory for homological dimensions.
 -/
 
 import MiniHomologicalDimensions.Theorems.Classification
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Pillar Theorems -/
 

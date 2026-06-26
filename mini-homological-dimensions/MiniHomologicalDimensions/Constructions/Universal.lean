@@ -7,11 +7,11 @@ Universal properties of dimension invariants.
 -/
 
 import MiniHomologicalDimensions.Constructions.Products
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Universal Property of Minimal Free Resolution -/
 

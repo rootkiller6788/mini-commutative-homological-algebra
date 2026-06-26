@@ -1,3 +1,61 @@
+/-
+# MiniCohenMacaulay — Cohen-Macaulay Commutative Algebra in Lean 4
+
+A formalization of Cohen-Macaulay ring theory: modules, regular sequences,
+depth, Krull dimension, and the CM/Gorenstein/Regular/CI hierarchy.
+
+## Module Structure
+```
+MiniCohenMacaulay/
+├── Core/           (24 files) — Fundamental definitions and theorems
+│   ├── Basic.lean              — Modules, ideals, regular sequences, depth, dimension
+│   ├── CohenMacaulay.lean      — CM rings: depth = dim, catenary, equidimensional
+│   ├── Depth.lean              — Depth via regular sequences, Ext, Koszul, Rees lemma
+│   ├── RegularSequences.lean   — Regular sequences: permutation, extension, induction
+│   ├── Grade.lean              — Grade of ideals, Ext characterization, monotonicity
+│   ├── Multiplicity.lean       — Hilbert-Samuel multiplicity, additivity, associativity
+│   ├── HilbertFunction.lean    — Hilbert functions, Serre theorem, rational series
+│   ├── HilbertPolynomial.lean  — Hilbert polynomials, degree = dim-1, h-vectors
+│   ├── KrullDimension.lean     — Krull dimension, KPIT, catenary, dim = depth for CM
+│   ├── AuslanderBuchsbaum.lean — pd + depth = dim for regular rings
+│   ├── SerreRegularity.lean    — R regular ⇔ gl.dim(R) < ∞
+│   ├── HilbertSyzygy.lean      — pd(M) ≤ n for k[x₁,...,xₙ]
+│   ├── BuchsbaumEisenbud.lean  — Exactness criterion via rank and grade
+│   ├── Gorenstein.lean         — Gorenstein: type 1, ω_R ≅ R, symmetric h-vector
+│   ├── GorensteinRings.lean    — Bass numbers, injective resolution, local duality
+│   ├── Regular.lean            — Regular = UFD, normal domain, finite gl.dim
+│   ├── CompleteIntersection.lean    — CI: R̂ ≅ S/(f₁,...,f_c), Tate resolution
+│   ├── CompleteIntersectionRings.lean — CI-dimension, Avramov characterization
+│   ├── MaximalCohenMacaulay.lean — MCM modules, MCM approximations, Knörrer periodicity
+│   ├── TypeAndCodimension.lean — CM type r(R) = μ(ω_R), codimension
+│   ├── Unmixedness.lean        — CM ⇒ unmixed ⇒ equidimensional, Macaulay unmixedness
+│   ├── PerfectModules.lean     — pd = grade(ann(M)), Hilbert-Burch, structure theorems
+│   └── GorensteinDuality.lean  — Local duality, Matlis duality, dualizing complexes
+├── Theory/         (6 files)  — Deeper theoretical developments
+│   ├── DimensionTheory.lean    — Dimension formulas, catenarity, fibers
+│   ├── DepthTheory.lean        — Ext/Koszul characterizations, depth lemma
+│   ├── MultiplicityTheory.lean — Associativity, additivity, Lech's formula
+│   ├── DualityTheory.lean      — Grothendieck local duality, Matlis duality
+│   ├── Sequences.lean          — d-sequences, filter-regular, USD sequences
+│   └── GradedTools.lean        — a-invariant, regularity, h-vector, Stanley's theorem
+├── Examples/       (8 files)  — Canonical examples with #eval verification
+│   ├── PolynomialRings.lean    — k[x₁,...,xₙ] regular ⇒ CM
+│   ├── PowerSeriesRings.lean   — k[[x₁,...,xₙ]] regular local
+│   ├── DeterminantalRings.lean — Hochster-Eagon: generic determinantal are CM
+│   ├── ToricRings.lean         — Hochster: normal semigroup rings are CM
+│   ├── InvariantRings.lean     — Hochster-Roberts: invariants of reductive groups are CM
+│   ├── AlgebraicCurves.lean    — 1-dim reduced ⇒ CM, nodal/cuspidal
+│   ├── AlgebraicSurfaces.lean  — Normal surfaces are CM, rational ⇒ CM
+│   └── Hypersurfaces.lean      — S/(f) is CI ⇒ Gorenstein ⇒ CM
+└── Applications/   (6 files)  — Real-world applications of CM theory
+    ├── LinkageTheory.lean      — CM preserved under linkage, Rao module
+    ├── DeformationTheory.lean  — CM locus is open, T¹/T² theory
+    ├── FreeResolutions.lean    — Betti numbers, Boij-Söderberg theory
+    ├── CanonicalModules.lean   — ω_R, existence, uniqueness, Gorenstein detection
+    ├── ApolarityLemma.lean     — Macaulay inverse system, Artinian Gorenstein
+    └── StanleyReisner.lean     — k[Δ] CM ⇔ Reisner criterion, Upper Bound Theorem
+-/
+
 import MiniCohenMacaulay.Core.Basic
 import MiniCohenMacaulay.Core.CohenMacaulay
 import MiniCohenMacaulay.Core.Gorenstein

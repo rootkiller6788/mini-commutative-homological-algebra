@@ -8,11 +8,11 @@ Hilbert polynomials, Betti tables, Koszul cohomology.
 -/
 
 import MiniHomologicalDimensions.Theorems.Main
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Macaulay2 / Singular Computation Bridge -/
 

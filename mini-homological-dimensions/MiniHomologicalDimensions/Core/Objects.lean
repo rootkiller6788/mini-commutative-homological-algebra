@@ -5,11 +5,11 @@ Kernel Object instances for homological dimension structures.
 -/
 
 import MiniHomologicalDimensions.Core.Basic
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Object instances -/
 

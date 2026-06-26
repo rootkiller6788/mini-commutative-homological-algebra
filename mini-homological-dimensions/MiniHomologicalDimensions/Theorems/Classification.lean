@@ -8,11 +8,11 @@ Homological conjectures.
 -/
 
 import MiniHomologicalDimensions.Theorems.UniversalProperties
-import MiniMathKernel
+import MiniHomologicalDimensions.MiniMathKernel
 
 namespace MiniHomologicalDimensions
 open MiniHomologicalDimensions
-open MiniMathKernel
+open MiniHomologicalDimensions.MiniMathKernel
 
 /-! ## Cohen-Macaulay Classification Theorem -/
 

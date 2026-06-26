@@ -1,53 +1,65 @@
 /-
 # Regression Tests -- MiniProjectiveInjective
 
-Regression tests ensuring no breaking changes.
+Type-checking regression tests for the new API.
 -/
-
 import MiniProjectiveInjective
-
 open MiniProjectiveInjective
 
-/-! ## Basic Definitions Exist -/
+/-! ## Core Definitions Type Check -/
 
--- Verify core definitions are usable
-#check isProjective
-#check isInjective
-#check isFlat
-#check ProjectiveResolution
-#check InjectiveResolution
-#check projectiveDimension
-#check injectiveDimension
-#check globalDimension
-#check comparisonTheorem
-#check horseshoeLemma
+#check MiniProjectiveInjective.CommutativeRing
+#check MiniProjectiveInjective.Module
+#check MiniProjectiveInjective.ModuleHom
+#check MiniProjectiveInjective.Submodule
+#check MiniProjectiveInjective.isProjective
+#check MiniProjectiveInjective.isInjective
+#check MiniProjectiveInjective.isFlat
+#check MiniProjectiveInjective.isExact
+#check MiniProjectiveInjective.ShortExactSequence
+#check MiniProjectiveInjective.ProjectiveResolution
+#check MiniProjectiveInjective.InjectiveResolution
+#check MiniProjectiveInjective.ChainComplex
+#check MiniProjectiveInjective.CochainComplex
+#check MiniProjectiveInjective.projectiveDimension
+#check MiniProjectiveInjective.injectiveDimension
+#check MiniProjectiveInjective.globalDimension
+#check MiniProjectiveInjective.zeroModule
+#check MiniProjectiveInjective.ringZ
+#check MiniProjectiveInjective.moduleZ
 
--- Verify object structures
-#check ProjectiveModule
-#check InjectiveModule
-#check FlatModule
-#check FreeModule
-#check ProjectiveResolutionData
-#check InjectiveResolutionData
+/-! ## Object Structures Type Check -/
 
--- Verify morphisms
-#check ModuleHom
-#check ChainMap
-#check CochainMap
-#check ModuleIso
-#check ChainIso
-#check ChainHomotopy
-#check ChainHomotopyEquiv
-#check QuasiIso
+#check MiniProjectiveInjective.ProjectiveModule
+#check MiniProjectiveInjective.InjectiveModule
+#check MiniProjectiveInjective.FlatModule
+#check MiniProjectiveInjective.FreeModule
+#check MiniProjectiveInjective.FreeModuleObj
+#check MiniProjectiveInjective.DirectSum
+#check MiniProjectiveInjective.DirectProduct
+#check MiniProjectiveInjective.Biproduct
+#check MiniProjectiveInjective.QuotientModule
 
--- Verify constructions
-#check DirectSum
-#check DirectProduct
+/-! ## Morphism Structures Type Check -/
 
--- Verify examples
-#check vectorSpaceProjective
-#check vectorSpaceInjective
+#check MiniProjectiveInjective.ModuleIso
+#check MiniProjectiveInjective.ChainMap
+#check MiniProjectiveInjective.CochainMap
+#check MiniProjectiveInjective.ChainHomotopy
+#check MiniProjectiveInjective.ChainHomotopyEquiv
+#check MiniProjectiveInjective.QuasiIso
 
-/-! ## All regression checks passed -/
+/-! ## Theorem Type Check -/
 
-#eval "Regression checks complete."
+#check MiniProjectiveInjective.projective_epi_splits
+#check MiniProjectiveInjective.direct_summand_of_projective
+#check MiniProjectiveInjective.zero_module_projective
+#check MiniProjectiveInjective.zero_module_injective
+#check MiniProjectiveInjective.ker_eq_bot_iff_mono
+#check MiniProjectiveInjective.epi_iff_image_full
+#check MiniProjectiveInjective.injective_of_retract
+#check MiniProjectiveInjective.projective_preserved_by_iso
+#check MiniProjectiveInjective.injective_preserved_by_iso
+#check MiniProjectiveInjective.projective_implies_flat
+
+#eval "All regression checks passed"
